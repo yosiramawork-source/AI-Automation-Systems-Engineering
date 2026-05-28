@@ -12,13 +12,17 @@ Welcome to my 90-day automation engineering blueprint. This repository hosts pro
 
 ---
 
-15  ## 📅 System Engineering Logs
-16  ### 📂 Project 1: AI Appointment & Booking Engine
-17  *Status: In Progress | Focus: Backend Automation & AI Integration*
-18  
-19  #### Day 1: Event-Driven Architecture (Webhooks & JSON Core)
-...
-22  ##### 🔑 Key Frameworks Implemented:
+## 📅 System Engineering Logs
+
+### 📂 Project 1: AI Appointment & Booking Engine
+*Status: In Progress | Focus: Backend Automation & AI Integration*
+
+#### Day 1: Event-Driven Architecture (Webhooks & JSON Core)
+Successfully engineered the primary entry point for the booking engine, transitioning from resource-heavy polling to an asynchronous, event-driven architecture using Webhooks.
+
+##### 🔑 Key Frameworks Implemented:
+* **Webhook Gateways:** Configured custom sandbox listener endpoints (`/webhook-test/`) to handle real-time HTTP POST requests.
+* **Payload Transmission:** Orchestrated data injection using `cURL` protocols to simulate live customer traffic.
 * **JSON Structure Validation:** Structured incoming payload definitions using strict key-value pairs (`sender` and `message`) to ensure schema compatibility before downstream processing.
 
 #### 💻 Network Simulation Command:
@@ -26,4 +30,3 @@ Welcome to my 90-day automation engineering blueprint. This repository hosts pro
 curl -X POST [https://your-instance.n8n.cloud/webhook-test/booking](https://your-instance.n8n.cloud/webhook-test/booking) \
 -H "Content-Type: application/json" \
 -d '{"sender": "628123456789", "message": "Booking request text here..."}'
-
