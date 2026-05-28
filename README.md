@@ -12,14 +12,13 @@ Welcome to my 90-day automation engineering blueprint. This repository hosts pro
 
 ---
 
-## 📅 System Engineering Logs
-
-### Day 1: Event-Driven Architecture (Webhooks & JSON Core)
-Successfully engineered the primary entry point for the booking engine, transitioning from resource-heavy polling to an asynchronous, event-driven architecture using Webhooks.
-
-#### 🔑 Key Frameworks Implemented:
-* **Webhook Gateways:** Configured custom sandbox listener endpoints (`/webhook-test/`) to handle real-time HTTP POST requests.
-* **Payload Transmission:** Orchestrated data injection using `cURL` protocols to simulate live customer traffic.
+15  ## 📅 System Engineering Logs
+16  ### 📂 Project 1: AI Appointment & Booking Engine
+17  *Status: In Progress | Focus: Backend Automation & AI Integration*
+18  
+19  #### Day 1: Event-Driven Architecture (Webhooks & JSON Core)
+...
+22  ##### 🔑 Key Frameworks Implemented:
 * **JSON Structure Validation:** Structured incoming payload definitions using strict key-value pairs (`sender` and `message`) to ensure schema compatibility before downstream processing.
 
 #### 💻 Network Simulation Command:
