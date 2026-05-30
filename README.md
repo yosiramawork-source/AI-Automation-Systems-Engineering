@@ -18,6 +18,20 @@ A 90-day engineering log focused on building an AI-assisted appointment booking 
 ### 📂 Project 1: AI Appointment Booking Engine
 *Status: Active Development*
 
+#### Day 3: Data Persistence & Google Sheets Integration
+Completed the first end-to-end workflow by integrating Google Sheets as a persistent storage layer and resolving data mapping issues between the LLM output and downstream nodes.
+
+##### ⚙️ Technical Implementation:
+* **Storage Integration:** Connected Google Sheets to the workflow using append operations, storing extracted booking data (`Nama`, `Tanggal`, `Jam`) as structured records.
+* **Expression Debugging:** Resolved an expression mapping issue caused by differences between the JSON field names returned by the LLM and the field names expected by downstream nodes. Updated the extraction logic to explicitly parse values using `JSON.parse()`.
+* **Spreadsheet Cleanup:** Fixed row insertion inconsistencies caused by existing sheet formatting and restored expected append behavior.
+
+##### ⚠️ Current Scope & Limitations:
+* The workflow now supports a complete end-to-end flow: webhook ingestion → payload preprocessing → LLM extraction → Google Sheets storage.
+* Records are currently appended without validation. Availability checking, duplicate detection, and booking conflict prevention have not yet been implemented.
+
+---
+
 #### Day 2: Payload Preprocessing & LLM Parsing
 Implemented a text preprocessing layer and integrated Google Gemini API to extract structured JSON objects from informal chat messages.
 
