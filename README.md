@@ -1,18 +1,32 @@
-# 🚀 90-Day JavaScript Automation Journey
+# 🚀 JavaScript Automation Journey
 
-This repository documents a 90-day journey of building automation workflows and AI-assisted backend systems.
+This repository documents my journey of building automation workflows, backend integrations, and AI-assisted systems using JavaScript and modern automation tools.
 
----
-
-## 📂 Projects
+## Projects
 
 ### Appointment Booking Engine
+
 - **Status:** Active Development
-- **Tech Stack:**
+- **Focus:** Backend Automation & AI-Assisted Booking Workflows
+
+#### Tech Stack
+- **Runtime**
   - Node.js
-  - n8n
+- **Automation**
+  - n8n (Self-hosted)
+- **AI Integration**
   - Google Gemini API
+- **Storage**
   - Google Sheets
-- **Description:** An appointment booking workflow that converts unstructured customer messages into structured booking records.
-- **Project documentation:** projects/appointment-booking-engine
-- 
+- **Environment**
+  - Termux (Linux CLI)
+- **Version Control**
+  - Git & GitHub
+
+#### Description
+
+An appointment booking workflow that converts unstructured customer messages into structured booking records through automated processing pipelines.
+
+#### Project Directory
+
+`projects/appointment-booking-engine/`
