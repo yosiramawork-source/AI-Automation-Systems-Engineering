@@ -24,6 +24,24 @@ This project documents the development of an AI-assisted appointment booking wor
 
 ## Development Log
 
+### Day 4: Booking Conflict Detection Logic
+
+Implemented the first conflict detection layer by comparing incoming booking requests against existing records stored in Google Sheets.
+
+#### Technical Implementation
+
+- **Database Read Operation:** Added a Google Sheets node using the **Get Many Rows** operation to retrieve existing booking records before processing new requests.
+- **Conflict Detection Logic:** Implemented a JavaScript Code node configured with **Run Once for All Items** to evaluate all booking records in a single execution.
+- **Record Comparison:** Used the JavaScript `Array.some()` method to compare incoming booking requests against existing records based on matching `Tanggal` and `Jam` values.
+- **Output Aggregation:** Combined booking data from the Gemini extraction layer with normalized customer phone numbers to create a structured output for downstream decision nodes.
+
+#### Current Scope & Limitations
+
+- The workflow can now detect booking conflicts based on date and time comparisons.
+- Automated routing through IF nodes and conflict resolution handling have not yet been implemented.
+
+---
+
 ### Day 3: Data Persistence & Google Sheets Integration
 
 Completed the first storage-enabled workflow by integrating Google Sheets as a persistence layer and resolving data mapping issues between the LLM output and downstream nodes.
