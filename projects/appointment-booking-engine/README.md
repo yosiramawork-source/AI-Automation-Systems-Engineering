@@ -24,6 +24,40 @@ This project documents the development of an AI-assisted appointment booking wor
 
 ## Development Log
 
+## Day 6: Conditional Response Generation
+
+Implemented the first response layer of the booking workflow by generating dynamic customer-facing messages based on booking validation results.
+
+### Technical Implementation
+
+- **Success Response Node**
+  - Added an Edit Fields node after the successful booking path.
+  - Generated a dynamic `pesanBalasan` field containing booking confirmation details.
+  - Utilized runtime booking data (`nama`, `tanggal`, `jam`) to construct personalized confirmation messages.
+
+- **Conflict Response Node**
+  - Added an Edit Fields node on the conflict detection route.
+  - Generated a dynamic `pesanBalasan` field informing customers that the requested time slot is unavailable.
+  - Prepared the workflow for future rescheduling and alternative slot recommendations.
+
+- **Conditional Routing**
+  - Leveraged the existing IF node to separate successful bookings from scheduling conflicts.
+  - Ensured each execution path produces a dedicated response payload before external delivery.
+
+### Current Scope & Limitations
+
+- The workflow can now generate different responses for successful and conflicting bookings.
+- Response generation currently remains inside n8n and is not yet delivered to external messaging platforms.
+- WhatsApp Gateway integration and outbound message delivery are planned for the next development phase.
+
+### Development Notes
+
+- Verified successful execution of both response-generation paths.
+- Confirmed that the `pesanBalasan` property is dynamically generated according to the booking validation result.
+- Prepared the workflow structure for future integration with an HTTP Request node and external WhatsApp APIs.
+
+----
+
 ### Day 5: Booking Conflict Detection & Validation Layer
 
 - **Status:** Completed
