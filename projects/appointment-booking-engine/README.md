@@ -24,6 +24,54 @@ This project documents the development of an AI-assisted appointment booking wor
 
 ## Development Log
 
+## Day 7: Response Contract Standardization & Messaging Strategy
+
+Implemented standardized workflow outputs and defined the outbound messaging strategy for future customer communication.
+
+### Technical Implementation
+
+- **Success Route Contract**
+  - Added a `statusBooking` field to the successful booking path.
+  - Assigned the value `Pending` to indicate that a booking has been recorded and is awaiting customer confirmation.
+  - Continued using dynamic response generation based on booking data (`nama`, `tanggal`, `jam`).
+
+- **Conflict Route Contract**
+  - Added a `statusBooking` field to the scheduling conflict path.
+  - Assigned the value `Rejected` when a requested slot is already occupied.
+  - Generated a dedicated response message informing the customer that the requested booking time is unavailable.
+
+- **Output Standardization**
+  - Standardized workflow outputs into two primary fields:
+    - `pesanBalasan`
+    - `statusBooking`
+  - Established a consistent data contract for future integrations and downstream workflow processing.
+
+### Engineering Decisions
+
+- **Telegram Development Environment**
+  - Selected Telegram Bot API as the initial messaging platform during the development phase.
+  - Reduced setup complexity compared to WhatsApp integrations.
+  - Enabled faster testing and debugging of workflow logic without dependency on external gateway providers.
+
+- **Controlled Testing Approach**
+  - Avoided large-scale dummy data generation.
+  - Focused on targeted scenario testing using a limited set of representative booking records.
+  - Preserved data quality for upcoming scheduling and calendar integration phases.
+
+### Current Scope & Limitations
+
+- The workflow now produces standardized booking responses and booking status values.
+- Message delivery to external messaging platforms has not yet been implemented.
+- Customer confirmation flows and outbound messaging automation remain under development.
+
+### Next Development Target
+
+- Create and configure a Telegram Bot.
+- Integrate Telegram nodes into the workflow.
+- Deliver dynamic booking responses to end users through Telegram.
+
+----
+
 ## Day 6: Conditional Response Generation
 
 Implemented the first response layer of the booking workflow by generating dynamic customer-facing messages based on booking validation results.
