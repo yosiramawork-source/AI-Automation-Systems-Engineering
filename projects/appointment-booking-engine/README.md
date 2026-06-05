@@ -24,69 +24,40 @@ This project documents the development of an AI-assisted appointment booking wor
 
 ## Development Log
 
-## Day 8: Notification Layer Integration & End-to-End Workflow Validation
+## Day 8: Notification Layer Integration
 
+### Overview
 
-Integrated a Telegram-based notification layer into the booking workflow and completed the first end-to-end validation of the system.
-
-The workflow can now process an incoming booking request, extract structured data using Gemini, validate scheduling conflicts against existing records, and deliver a context-aware response message through Telegram.
+Integrated Telegram as the outbound notification channel for booking decisions.
 
 ### Technical Implementation
 
-- **Notification Integration**
-  - Added a Telegram node as the outbound communication layer.
-  - Unified both workflow outcomes (available slot and conflicting slot) into a single notification endpoint.
+- Added Telegram Bot API integration.
+- Connected both workflow routes (available slot and conflicting slot) to a unified notification layer.
+- Implemented dynamic response delivery using generated `pesanBalasan` payloads.
 
-- **Dynamic Response Handling**
-  - Connected previously generated `pesanBalasan` outputs from both routing paths.
-  - Enabled automatic delivery of booking confirmation or conflict notification messages based on workflow results.
+### Validation
 
-- **Credential & Access Configuration**
-  - Configured Telegram Bot API credentials.
-  - Established chat authorization requirements and validated message delivery to target accounts.
-
-### Validation & Testing
-
-- Executed end-to-end testing using simulated booking requests through `cURL`.
-- Verified successful execution across all major workflow components:
-
-  - Webhook Ingestion
-  - Data Normalization
-  - Gemini Parsing
-  - Google Sheets Lookup
-  - Conflict Detection
-  - Conditional Routing
-  - Telegram Notification
-
-- Confirmed successful delivery of dynamically generated messages to Telegram.
-
-### Bugs & Resolutions
-
-- **Telegram Chat Target Issue**
-  - Initial message delivery failed because the destination identifier was incorrectly configured.
-  - Resolved by retrieving and using the correct Telegram Chat ID.
-
-- **Bot Access Restriction**
-  - Telegram bots cannot initiate conversations with users who have never interacted with the bot.
-  - Resolved by activating the bot through an initial `/start` interaction.
+- Executed end-to-end workflow testing.
+- Verified successful message delivery for:
+  - Available booking scenarios.
+  - Scheduling conflict scenarios.
 
 ### Current System Capabilities
 
-The workflow currently supports:
-
-- Incoming booking requests via Webhook
-- Phone number normalization
-- Natural language booking extraction through Gemini
-- Google Sheets data persistence
-- Scheduling conflict detection
-- Conditional decision routing
-- Automated Telegram notifications
+- Webhook ingestion
+- Data normalization
+- LLM-based extraction
+- Google Sheets persistence
+- Conflict detection
+- Conditional routing
+- Telegram notifications
 
 ### Next Phase
 
-- Expand database structure to support additional booking metadata.
-- Introduce booking identifiers and operational status fields.
-- Prepare the data model for calendar synchronization and business workflow expansion.
+- Expand database schema.
+- Introduce booking identifiers.
+- Prepare calendar synchronization workflow.
 
 ----
 
