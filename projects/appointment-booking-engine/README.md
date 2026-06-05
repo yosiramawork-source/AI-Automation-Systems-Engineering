@@ -24,9 +24,8 @@ This project documents the development of an AI-assisted appointment booking wor
 
 ## Development Log
 
-## 📅 Day 6: Notification Layer Integration & End-to-End Workflow Validation
+## Day 8: Notification Layer Integration & End-to-End Workflow Validation
 
-### Overview
 
 Integrated a Telegram-based notification layer into the booking workflow and completed the first end-to-end validation of the system.
 
