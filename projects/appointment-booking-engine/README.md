@@ -25,42 +25,51 @@ This project documents the development of an AI-assisted appointment booking wor
 ## Development Log
 
 
-## Day 9: Database Schema Migration Attempt
+## Day 9: Database Schema Migration (Work in Progress)
 
 ### Overview
 
-Started migrating the booking database from the initial schema to the planned V2 structure. The migration process was not completed during this session, and the workflow remains under refactoring.
+Started migrating the booking database structure from the initial schema to a more extensible format intended to support future booking management features.
 
 ### Technical Changes
 
-- Created a new database structure intended to support:
-  - Booking IDs
-  - Service information
-  - Booking status tracking
-  - Creation timestamps
+- **Database Schema Update**
+  - Defined a new booking structure containing:
+    - ID
+    - Nama
+    - Nomor WA
+    - Layanan
+    - Tanggal Booking
+    - Jam Booking
+    - Status
+    - Created At
 
-- Began updating workflow components to align with the new schema.
+- **Workflow Refactoring**
+  - Began updating workflow components to align with the new database schema.
+  - Started adjusting conflict detection logic to reference the updated field structure.
 
-- Started modifying conflict detection logic to reference the updated field structure.
+- **Compatibility Review**
+  - Identified required field remapping for Google Sheets operations after schema changes.
 
 ### Validation
 
-- Migration was not completed.
-- Workflow compatibility issues were encountered during schema updates.
+- New database structure was created.
+- Workflow migration was not completed during this session.
 - End-to-end testing was not completed.
-- No new user-facing functionality was added during this session.
+- No new user-facing functionality was added.
 
-### Current Status
+### Current Capabilities
 
-- Existing workflow is undergoing schema migration.
-- Database remapping remains in progress.
-- Additional configuration and testing are required before the workflow becomes operational again.
+- Existing booking workflow remains under schema migration.
+- Telegram notification flow from previous phases remains unchanged.
+- Database V2 implementation is currently in progress.
 
 ### Next Step
 
-- Complete field remapping across affected nodes.
-- Restore workflow compatibility with the V2 database structure.
-- Perform end-to-end validation after migration is complete.
+- Complete Google Sheets field remapping.
+- Restore workflow compatibility with the updated schema.
+- Add booking identifiers and creation timestamps.
+- Perform end-to-end validation after migration is completed.
 
 ----
 
