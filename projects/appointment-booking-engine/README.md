@@ -24,6 +24,46 @@ This project documents the development of an AI-assisted appointment booking wor
 
 ## Development Log
 
+
+## Day 9: Database Schema Migration Attempt
+
+### Overview
+
+Started migrating the booking database from the initial schema to the planned V2 structure. The migration process was not completed during this session, and the workflow remains under refactoring.
+
+### Technical Changes
+
+- Created a new database structure intended to support:
+  - Booking IDs
+  - Service information
+  - Booking status tracking
+  - Creation timestamps
+
+- Began updating workflow components to align with the new schema.
+
+- Started modifying conflict detection logic to reference the updated field structure.
+
+### Validation
+
+- Migration was not completed.
+- Workflow compatibility issues were encountered during schema updates.
+- End-to-end testing was not completed.
+- No new user-facing functionality was added during this session.
+
+### Current Status
+
+- Existing workflow is undergoing schema migration.
+- Database remapping remains in progress.
+- Additional configuration and testing are required before the workflow becomes operational again.
+
+### Next Step
+
+- Complete field remapping across affected nodes.
+- Restore workflow compatibility with the V2 database structure.
+- Perform end-to-end validation after migration is complete.
+
+----
+
 ## Day 8: Notification Layer Integration
 
 ### Overview
@@ -53,7 +93,7 @@ Integrated Telegram as the outbound notification channel for booking decisions.
 - Conditional routing
 - Telegram notifications
 
-### Next Phase
+### Next phase
 
 - Expand database schema.
 - Introduce booking identifiers.
