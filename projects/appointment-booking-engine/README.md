@@ -25,6 +25,58 @@ This project documents the development of an AI-assisted appointment booking wor
 ## Development Log
 
 
+## Day 10 : Database Schema V2 Integration
+
+### Overview
+
+Completed the migration to Database Structure V2 and aligned the workflow with the updated booking schema. The new structure introduces additional metadata req nouired for future booking management features.
+
+### Technical Changes
+
+- **Database Schema Upgrade**
+  - Implemented a new booking structure containing:
+    - ID
+    - Nama
+    - Nomor WA
+    - Layanan
+    - Tanggal Booking
+    - Jam Booking
+    - Status
+    - Created At
+
+- **Workflow Alignment**
+  - Updated workflow components to reference the new schema structure.
+  - Adjusted conflict detection logic to work with renamed booking fields.
+
+- **Identifier Generation**
+  - Introduced timestamp-based identifiers for booking records.
+  - Added automatic creation timestamps for new entries.
+
+- **Response Layer Update**
+  - Updated dynamic response generation to use data produced by the V2 database schema.
+  - Ensured booking confirmation messages remain synchronized with stored records.
+
+### Validation
+
+- Verified successful record creation using the V2 schema.
+- Confirmed booking data is stored with all required fields.
+- Confirmed workflow execution from booking submission through notification delivery.
+
+### Current Capabilities
+
+- Booking ingestion and parsing.
+- Conflict detection.
+- Database persistence using Schema V2.
+- Dynamic booking notifications through Telegram.
+
+### Next Step
+
+- Implement duplicate request protection.
+- Prevent repeated booking submissions from generating duplicate records.
+- Prepare the workflow for advanced booking state management.
+
+----
+
 ## Day 9: Database Schema Migration (Work in Progress)
 
 ### Overview
