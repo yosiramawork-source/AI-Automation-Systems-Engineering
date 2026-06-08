@@ -24,6 +24,46 @@ This project documents the development of an AI-assisted appointment booking wor
 
 ## Development Log
 
+## Day 11: Idempotency Layer Design (Work in Progress)
+
+### Overview
+
+Started implementing an idempotency layer to distinguish duplicate booking submissions from genuine scheduling conflicts. The goal is to prevent repeated requests from generating unnecessary conflict responses or duplicate records.
+
+### Technical Changes
+
+- **Duplicate Detection Design**
+  - Began extending the conflict detection workflow to evaluate booking ownership in addition to booking time availability.
+  - Introduced logic intended to compare incoming booking requests against existing records.
+
+- **Workflow Routing Update**
+  - Added a dedicated decision path for duplicate booking scenarios.
+  - Planned routing allows duplicate requests to bypass conflict handling and follow an alternative response flow.
+
+- **Data Validation Review**
+  - Reviewed database field mappings required for duplicate request identification.
+  - Identified dependencies between booking ownership data and conflict evaluation logic.
+
+### Validation
+
+- Initial implementation was tested.
+- Duplicate request detection did not behave as expected during validation.
+- End-to-end verification of the idempotency layer was not completed.
+
+### Current Capabilities
+
+- Booking ingestion and parsing.
+- Conflict detection based on booking schedule.
+- Database persistence using Schema V2.
+- Telegram notification delivery.
+
+### Next Step
+
+- Complete duplicate request validation logic.
+- Verify routing behavior for repeated booking submissions.
+- Confirm that duplicate requests do not generate conflict responses or duplicate records.
+
+----
 
 ## Day 10 : Database Schema V2 Integration
 
