@@ -1,32 +1,25 @@
+```markdown
 # 🚀 JavaScript Automation Journey
 
-This repository documents my journey of building automation workflows, backend integrations, and AI-assisted systems using JavaScript and modern automation tools.
+Repository for documenting automation systems, backend workflows, and AI-assisted applications built with JavaScript and modern automation tools.
 
 ## Projects
 
 ### Appointment Booking Engine
 
 - **Status:** Active Development
-- **Focus:** Backend Automation & AI-Assisted Booking Workflows
+- **Version:** V2 Architecture
+- **Description:** AI-assisted appointment scheduling workflow with booking validation, conflict detection, duplicate request prevention, and automated notifications.
 
-#### Tech Stack
-- **Runtime**
-  - Node.js
-- **Automation**
-  - n8n (Self-hosted)
-- **AI Integration**
-  - Google Gemini API
-- **Storage**
-  - Google Sheets
-- **Environment**
-  - Termux (Linux CLI)
-- **Version Control**
-  - Git & GitHub
+## Repository Structure
 
-#### Description
+- **projects/** Individual project repositories and documentation.
+- **templates/** Reusable documentation templates and project structures.
 
-An appointment booking workflow that converts unstructured customer messages into structured booking records through automated processing pipelines.
+## Current Focus
 
-#### Project Directory
-
-`projects/appointment-booking-engine/`
+- Booking Engine V2
+- AI Validation Layer
+- Workflow Reliability
+- Automation Architecture
+```
