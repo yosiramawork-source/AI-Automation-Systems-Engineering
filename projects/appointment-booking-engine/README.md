@@ -4,16 +4,18 @@
 
 Appointment Booking Engine is an AI-assisted scheduling system designed for service-based businesses.
 
-The system receives booking requests from chat platforms, extracts booking information from natural language messages, validates business rules, prevents duplicate bookings, stores records in PostgreSQL, and sends automated responses back to users.
+The system receives booking requests from messaging platforms, extracts booking information from natural language, validates business rules, checks resource availability, stores booking records in PostgreSQL, and sends automated responses back to users.
 
-The architecture is designed as a configurable booking engine that can be adapted for different service businesses such as clinics, salons, barbershops, consultants, tutors, and local service providers.
+The architecture is designed as a configurable booking engine that can be adapted for different service businesses while sharing the same booking workflow and business rules.
 
 ---
 
 ## Current Status
 
-- **Status:** Active Development
+- **Project Status:** Active Development
+- **Current Phase:** Phase 2 — Database Architecture
 - **Version:** V1
+- **Architecture:** Multi-tenant
 - **Primary Channel:** Telegram
 - **Database:** PostgreSQL
 - **Automation Platform:** n8n
@@ -41,11 +43,17 @@ Webhook Intake
     ↓
 Input Normalization
     ↓
+Load Tenant Configuration
+    ↓
+Load Conversation Session
+    ↓
 AI Extraction
     ↓
 Validation Layer
     ↓
-Booking Engine
+Availability Check
+    ↓
+Booking Transaction
     ↓
 PostgreSQL
     ↓
@@ -56,71 +64,61 @@ Audit Logging
 
 ---
 
-## Core Modules
+## Architecture Principles
 
-### Step 1 - Database Foundation
-
-- **Status:** Not Started
-- Design PostgreSQL schema.
-- Create booking-related tables.
-- Define relationships and constraints.
-
-### Step 2 - Ingestion Layer
-
-- **Status:** Not Started
-- Receive incoming messages through Telegram.
-- Normalize inbound payloads.
-- Standardize sender information.
-
-### Step 3 - AI Extraction Layer
-
-- **Status:** Not Started
-- Extract booking information from natural language messages.
-- Convert user messages into structured booking data.
-
-### Step 4 - Validation Layer
-
-- **Status:** Not Started
-- Validate required fields.
-- Validate booking dates and times.
-- Validate business operating hours.
-
-### Step 5 - Booking Engine
-
-- **Status:** Not Started
-- Check availability.
-- Prevent duplicate bookings.
-- Create booking transactions.
-
-### Step 6 - Notification Layer
-
-- **Status:** Not Started
-- Send booking confirmations.
-- Send booking rejection messages.
-- Send reminder notifications.
-
-### Step 7 - Audit & Logging
-
-- **Status:** Not Started
-- Store workflow events.
-- Store validation results.
-- Store error logs and retry information.
+- PostgreSQL is the system of record for all booking data.
+- AI is responsible only for extracting structured information from user messages.
+- Business validation is handled outside the AI layer.
+- Booking availability is validated before creating a booking transaction.
+- Business logic is independent from the messaging platform.
+- The booking engine is configurable for different service-based businesses.
 
 ---
 
-## Planned Database Tables
+## Core Database Entities
 
-- **tenants**
-- **services**
-- **staff**
-- **working_hours**
-- **bookings**
-- **booking_sessions**
-- **booking_events**
-- **idempotency_keys**
+### Core Domain
+
+- tenants
+- services
+- resources
+- working_hours
+- availability_exceptions
+- clients
+- bookings
+
+### Conversation
+
+- booking_sessions
+
+### Audit
+
+- booking_events
+
+### Reliability
+
+- idempotency_keys
+
+---
+
+## Documentation
+
+Project documentation is organized by development phase.
+
+- Phase 0 — Infrastructure Foundation
+- Phase 1 — Business Architecture
+- Phase 2 — Database Architecture
+- Phase 3 — SQL Layer
+- Phase 4 — Workflow Architecture
+- Phase 5 — AI Layer
+- Phase 6 — Reliability
+- Phase 7 — Production Features
+- Phase 8 — Packaging
+
+Detailed implementation progress is available in the `docs/` directory.
 
 ---
 
 ## Project Goal
 
-Build a configurable AI Booking & Scheduling System that can be adapted for service-based businesses while maintaining a shared booking engine architecture.
+Build a configurable AI Booking & Scheduling System that supports multiple service-based businesses through a shared booking engine, configurable business rules, and reusable workflow architecture.
