@@ -1,0 +1,48 @@
+# 📂 Appointment Booking Engine
+
+## 🔹 Rule 005: Booking Event Logging
+
+**Status:** Completed
+
+**Type:** Business Logic
+
+### Overview
+
+Implemented the booking event logging rule responsible for recording significant business events in the `booking_events` table. The rule separates historical event records from the current state stored in `bookings` and provides a reusable audit mechanism for booking lifecycle actions.
+
+### Technical Changes
+
+- **Booking event validation**
+  - Verifies that the referenced booking exists and belongs to the specified tenant before recording an event.
+
+- **Event validation**
+  - Validates the supplied event type and actor before persistence.
+
+- **Event payload handling**
+  - Normalizes additional event context before storing it in the `JSONB` payload field.
+
+- **Event persistence**
+  - Inserts the validated event into `booking_events` and returns the generated event identifier.
+
+- **Independent audit layer**
+  - Keeps event recording separate from booking creation and booking state management.
+
+### Validation
+
+- Events for valid tenant-owned bookings were recorded successfully.
+- Invalid booking references were rejected.
+- Invalid event types and actors were rejected.
+- Event payload data was stored in the `JSONB` field.
+- Generated event identifiers were returned after successful insertion.
+
+### Current Capabilities
+
+- Record significant booking lifecycle events.
+- Associate events with the correct tenant and booking.
+- Store event-specific metadata through `JSONB`.
+- Maintain booking history separately from the current booking state.
+- Reuse event logging across different booking workflows.
+
+### Next Step
+
+- Implement Rule 006 for the next business logic capability of the Booking Engine.
