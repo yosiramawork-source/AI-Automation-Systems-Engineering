@@ -1,15 +1,22 @@
-# 🚀 JavaScript Automation Journey
+# AI Automation & Systems Builder
 
-Portfolio repository for automation systems, AI workflows, and backend integration projects.
+Building AI-powered automation systems, workflow architectures, and backend integrations.
 
 ## Projects
 
 ### Appointment Booking Engine
+AI-assisted booking system with workflow orchestration, business logic, database architecture, and reliability mechanisms.
 
-- **Status:** Active Development
-- **Description:** AI-assisted appointment scheduling workflow with validation, conflict detection, duplicate prevention, and automated notifications.
+## Focus
+
+- AI Automation
+- Workflow Engineering
+- System Architecture
+- API & Backend Integration
+- Database Design
 
 ## Roadmap
 
 - Appointment Booking Engine
-- AI afiliate Automation
+- AI Affiliate Automation
+- AI Business Solutions
